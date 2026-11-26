@@ -1,0 +1,60 @@
+:root {
+    --verde: #2e6b34;
+    --verde-escuro: #1f4a24;
+    --laranja: #e8892b;
+}
+
+body {
+    background: #f7f5ee;
+    color: #23291f;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+h1, h2, .h3, .h5, legend { color: var(--verde-escuro); font-weight: 700; }
+
+.barra-feira {
+    background: var(--verde);
+    border-bottom: 5px solid var(--laranja);
+}
+
+.btn-feira {
+    --bs-btn-bg: var(--verde);
+    --bs-btn-border-color: var(--verde);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--verde-escuro);
+    --bs-btn-hover-border-color: var(--verde-escuro);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--verde-escuro);
+    --bs-btn-active-color: #fff;
+}
+
+.cartao {
+    background: #fff;
+    border-radius: .75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+}
+
+.miniatura { width: 64px; height: 64px; object-fit: cover; border-radius: .5rem; }
+.btn .contador-fotos { position: absolute; top: auto; right: 0; bottom: 0; }
+.foto-card { height: 160px; object-fit: cover; }
+.foto-carrossel { height: 60vh; object-fit: contain; }
+.linha-foto label { width: 100%; }
+.linha-vencido > td:first-child { box-shadow: inset 4px 0 0 #dc3545; }
+.linha-alerta > td:first-child { box-shadow: inset 4px 0 0 #ffc107; }
+
+/* No celular cada linha da tabela vira um cartão */
+@media (max-width: 767.98px) {
+    .tabela-produtos thead { display: none; }
+    .tabela-produtos tr { display: block; border-bottom: 3px solid #dfe8da; }
+    .tabela-produtos td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        border: 0;
+        text-align: right;
+    }
+    .tabela-produtos td::before { content: attr(data-rotulo); font-weight: 600; text-align: left; }
+    .tabela-produtos td[colspan] { justify-content: center; }
+    .tabela-produtos td[colspan]::before { content: none; }
+}
